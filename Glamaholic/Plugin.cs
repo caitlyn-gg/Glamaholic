@@ -11,6 +11,7 @@ namespace Glamaholic {
         internal GameFunctions Functions { get; }
         internal PluginUi Ui { get; }
         private Commands Commands { get; }
+        private IpcProvider IpcPrivider { get; }
 
         private DateTime LastInteropCheckTime { get; set; } = DateTime.Now;
 
@@ -23,6 +24,7 @@ namespace Glamaholic {
             this.Functions = new GameFunctions(this);
             this.Ui = new PluginUi(this);
             this.Commands = new Commands(this);
+            this.IpcPrivider = new IpcProvider(this);
 
             Interop.Glamourer.Initialize(Service.Interface);
             Service.Framework.Update += OnFrameworkUpdate;
@@ -43,6 +45,7 @@ namespace Glamaholic {
             this.Commands.Dispose();
             this.Ui.Dispose();
             this.Functions.Dispose();
+            this.IpcPrivider.Dispose();
 
             Service.Framework.Update -= OnFrameworkUpdate;
         }
